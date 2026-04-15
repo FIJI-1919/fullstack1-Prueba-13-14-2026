@@ -20,21 +20,21 @@ public class IncidenciaService {
     }
 
     public Incidencia crear(Incidencia i) {
-
-
         if (i.getDescripcion() == null || i.getDescripcion().isEmpty()) {
             throw new RuntimeException("La descripción es obligatoria");
         }
-
-        return repo.guardar(i);
+        return repo.create(i); 
     }
 
     public Incidencia obtener(int id) {
-        return repo.buscarPorId(id)
-                .orElseThrow(() -> new RuntimeException("Incidencia no encontrada"));
+        Incidencia i = repo.findById(id);
+        if (i == null) {
+            throw new RuntimeException("Incidencia no encontrada");
+        }
+        return i;
     }
 
     public void eliminar(int id) {
-        repo.eliminar(id);
+        repo.delete(id); 
     }
 }

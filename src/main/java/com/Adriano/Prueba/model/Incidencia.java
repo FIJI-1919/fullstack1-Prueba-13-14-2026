@@ -31,17 +31,9 @@ public class Incidencia {
     @NotBlank(message = "El usuario es obligatorio")
     @Size(min = 3, max = 50, message = "El usuario debe tener entre 3 y 50 caracteres")
     private String usuario;
-
+    
+    @Size(min = 8, max = 20, message = "Formato de fecha invalido")
     @NotBlank(message = "La fecha es obligatoria")
     private String fecha;
 
-
-    public Incidencia(String descripcion, String estado, String prioridad, String usuario, String fecha) {
-        this.id = contador.getAndIncrement();
-        this.descripcion = descripcion;
-        this.estado = estado;
-        this.prioridad = prioridad;
-        this.usuario = usuario;
-        this.fecha = fecha;
-    }
 }
